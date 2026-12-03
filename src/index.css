@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Outfit:wght@100..900&display=swap');
+@import "tailwindcss";
+
+:root {
+  --sandbox-blue: #0066CC;
+  --sandbox-orange: #FF6B00;
+  --bg-dark: #0f0f1a;
+  --bg-card: #1a1a2e;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-dark);
+  color: white;
+  min-height: 100vh;
+}
+
+.bg-mesh {
+  background:
+    radial-gradient(at 20% 20%, rgba(0, 102, 204, 0.15) 0%, transparent 50%),
+    radial-gradient(at 80% 80%, rgba(255, 107, 0, 0.1) 0%, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(26, 26, 46, 1) 0%, rgba(15, 15, 26, 1) 100%);
+}
+
+.glass {
+  background: rgba(26, 26, 46, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.photo-frame {
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.3), 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.option-btn {
+  @apply relative overflow-hidden transition-all duration-200 ease-out bg-slate-800/80 border-2 border-white/10;
+}
+
+.option-btn:hover:not(:disabled) {
+  @apply bg-blue-500/20 border-blue-500/50 -translate-y-0.5;
+}
+
+/* Fixed Tailwind syntax: Use ! prefix, not !important suffix */
+.option-btn.correct {
+  @apply !bg-green-500/20 !border-green-400/80;
+}
+
+.option-btn.incorrect {
+  @apply !bg-red-500/20 !border-red-400/80;
+}
+
+.option-btn.reveal-correct {
+  @apply !bg-green-500/10 !border-green-400/50;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, var(--sandbox-blue), var(--sandbox-orange));
+  transition: width 0.3s ease-out;
+}
